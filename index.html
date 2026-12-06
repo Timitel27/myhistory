@@ -19,9 +19,6 @@
 </head>
 <body class="is-locked">
 
-  <!-- === WOW-АНИМАЦИИ v1: линия прогресса просмотра === -->
-  <div class="wow-progress" id="wowProgress" aria-hidden="true"></div>
-
   <!-- ============ ЗАМОК: ВОПРОСЫ ============ -->
   <div class="lock" id="lock">
     <div class="lock__panel lock__panel--left" aria-hidden="true"></div>
@@ -56,7 +53,7 @@
         <input type="text" class="lock__input" id="lockInput2"
                placeholder="Подсказка скрыта в звуке…" autocomplete="off">
         <button type="button" class="lock__btn" data-check="2">Последний шаг</button>
-        <p class="lock__hint" hidden>Подсказка: Вспомни текст песни</p>
+        <p class="lock__hint" hidden>Подсказка: у меня на тебя есть особые…</p>
         <p class="lock__error" aria-live="polite"></p>
       </div>
     </div>
@@ -68,15 +65,14 @@
 
   <!-- ============ ПЛАВАЮЩИЕ КНОПКИ ============ -->
   <a href="#" class="corner-btn corner-btn--heart" id="heartBtn" aria-label="Сюрприз">♥</a>
+  <button type="button" class="corner-btn corner-btn--leopard" id="leopardBtn" aria-label="Леопардик">🐆</button>
 
   <!-- Записки леопардика -->
   <div class="leopard-notes" id="leopardNotes" hidden>
     <div class="leopard-notes__card">
       <button type="button" class="leopard-notes__close" id="leopardClose" aria-label="Закрыть">×</button>
       <h3 class="leopard-notes__title">Записки Леопардика</h3>
-      <p class="leopard-notes__progress" id="leopardProgress"></p>
       <ul class="leopard-notes__list" id="leopardList"></ul>
-      <p class="leopard-notes__hint" hidden>Кое-где по странице прячутся ещё…</p>
     </div>
   </div>
 
@@ -87,8 +83,6 @@
 
   <!-- ============ ПРОЛОГ ============ -->
   <section class="chapter chapter--prologue" id="prologue" data-sky="dawn">
-    <!-- === WOW-АНИМАЦИИ v1: дышащее сердце за счётчиком === -->
-    <div class="wow-heart" aria-hidden="true"></div>
     <div class="chapter__inner">
       <p class="prologue__eyebrow" data-reveal>Наша история · с 17 июня 2026</p>
       <h1 class="prologue__title shimmer" data-reveal>Тасик<br>и<br>Анечка</h1>
@@ -123,8 +117,6 @@
       <p class="chapter__whisper" data-reveal>
         Но в один момент всё изменилось
       </p>
-      <!-- === LEOPARD HUNT v1: спрятанный леопардик === -->
-      <button type="button" class="leopard-hide" data-leo="1" aria-label="Найди меня">🐆</button>
     </div>
   </section>
 
@@ -150,7 +142,7 @@
   <section class="chapter chapter--date" id="date" data-sky="day">
     <div class="chapter__inner">
       <p class="chapter__eyebrow" data-reveal>Глава 3 · первое свидание</p>
-      <h2 class="chapter__title" data-reveal>     Самая неловкая      прогулка</h2>
+      <h2 class="chapter__title" data-reveal>Самая неловкая прогулка</h2>
       <p class="chapter__text" data-reveal>
         Первая наша прогулка, где страшно было даже обнять тебя
       </p>
@@ -197,7 +189,7 @@
       </p>
 
       <!-- ВИДЕО: впиши путь к файлу в src. Остальное — оформление готово -->
-   <figure class="video-frame" data-reveal>
+      <figure class="video-frame" data-reveal>
         <div style="position:relative;">
           <video id="waltzVideo" class="video-frame__video" playsinline preload="metadata">
             <source src="video/waltz.mp4" type="video/mp4">
@@ -279,8 +271,7 @@
         Вечер. Долгий разговор, который не хотелось заканчивать.
         В какой-то момент всё стало просто и ясно:
       </p>
-      <!-- === WOW-АНИМАЦИИ v1: редкий блик по фразе === -->
-      <p class="chapter__big wow-sheen" data-reveal>
+      <p class="chapter__big" data-reveal>
         Мы — вместе.
       </p>
       <p class="park__day" data-reveal>
@@ -300,8 +291,6 @@
       <p class="chapter__whisper" data-reveal>
         Первый поцелуй. Всё, что было до него, — репетиции.
       </p>
-      <!-- === LEOPARD HUNT v1: спрятанный леопардик-тень в ночи === -->
-      <button type="button" class="leopard-hide leopard-hide--night" data-leo="3" aria-label="Найди меня">🐆</button>
 
       <div class="photo-row photo-row--centered" data-reveal>
         <figure class="photo photo--centered" data-reveal>
@@ -328,8 +317,6 @@
           <span class="now-playing__track">Планы</span>
           <span class="now-playing__artist">Владимир Клявин</span>
         </div>
-        <!-- === LEOPARD HUNT v1: спрятанный леопардик у пластинки === -->
-        <button type="button" class="leopard-hide leopard-hide--disc" data-leo="4" aria-label="Найди меня">🐆</button>
       </div>
       <p class="chapter__whisper" data-reveal>
         Слушай. Плеер внизу экрана — с вами всю дорогу.
@@ -388,16 +375,14 @@
           Спасибо тебе большое, что ты у меня есть.
           Столько всего хорошего и плохого у нас было —
           и мы прошли и будем проходить всё вместе.
+          Я тебя люблю!
         </p>
-        <p class="letter__text">Я тебя люблю!</p>
       </div>
 
       <svg class="final__sign" id="sign" viewBox="0 0 220 60" aria-hidden="true">
         <path d="M10 45 C 30 10, 50 10, 62 35 S 95 55, 110 30 S 145 10, 158 35 S 195 45, 210 20"
               fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
-      <!-- === LEOPARD HUNT v1: спрятанный леопардик под росчерком === -->
-      <button type="button" class="leopard-hide leopard-hide--sign" data-leo="5" aria-label="Найди меня">🐆</button>
       <p class="final__names" data-reveal>Тасик &amp; Анечка</p>
 
       <div class="timer timer--big" id="timerBig" data-reveal>
