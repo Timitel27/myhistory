@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Личная страница: не индексировать -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Тасик и Анечка | Наша история</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@200;300;400&family=Caveat:wght@400;600;700&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@200;300;400&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+  </noscript>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="stylesheet" href="our-history.css">
+</head>
+<body class="is-locked">
+
+  <!-- === WOW-АНИМАЦИИ v1: линия прогресса просмотра === -->
+  <div class="wow-progress" id="wowProgress" aria-hidden="true"></div>
+
+  <!-- ============ ЗАМОК: ВОПРОСЫ ============ -->
+  <div class="lock" id="lock">
+    <div class="lock__panel lock__panel--left" aria-hidden="true"></div>
+    <div class="lock__panel lock__panel--right" aria-hidden="true"></div>
+
+    <div class="lock__card">
+      <p class="lock__eyebrow">Только для двоих</p>
+
+      <!-- Шаг 1 -->
+      <div class="lock__step is-active" data-step="0">
+        <p class="lock__q">Когда начались наши отношения?</p>
+        <input type="text" class="lock__input" id="lockInput0"
+               placeholder="Например: 17 июня 2026" autocomplete="off">
+        <button type="button" class="lock__btn" data-check="0">Открыть</button>
+        <p class="lock__hint" hidden>Подсказка: летний вечер, парк, почти полночь…</p>
+        <p class="lock__error" aria-live="polite"></p>
+      </div>
+
+      <!-- Шаг 2 -->
+      <div class="lock__step" data-step="1">
+        <p class="lock__q">Как я тебя называю?</p>
+        <input type="text" class="lock__input" id="lockInput1"
+               placeholder="Одно тёплое слово…" autocomplete="off">
+        <button type="button" class="lock__btn" data-check="1">Дальше</button>
+        <p class="lock__hint" hidden>Подсказка: это зверь в пятнах 🐆</p>
+        <p class="lock__error" aria-live="polite"></p>
+      </div>
+
+      <!-- Шаг 3 -->
+      <div class="lock__step" data-step="2">
+        <p class="lock__q">Что означает 22:44?</p>
+        <input type="text" class="lock__input" id="lockInput2"
+               placeholder="Подсказка скрыта в звуке…" autocomplete="off">
+        <button type="button" class="lock__btn" data-check="2">Последний шаг</button>
+        <p class="lock__hint" hidden>Подсказка: Вспомни текст песни</p>
+        <p class="lock__error" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ЖИВОЙ ФОН ============ -->
+  <div class="sky" id="sky" data-phase="dawn"></div>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- ============ ПЛАВАЮЩИЕ КНОПКИ ============ -->
+  <a href="#" class="corner-btn corner-btn--heart" id="heartBtn" aria-label="Сюрприз">♥</a>
+
+  <!-- Записки леопардика -->
+  <div class="leopard-notes" id="leopardNotes" hidden>
+    <div class="leopard-notes__card">
+      <button type="button" class="leopard-notes__close" id="leopardClose" aria-label="Закрыть">×</button>
+      <h3 class="leopard-notes__title">Записки Леопардика</h3>
+      <p class="leopard-notes__progress" id="leopardProgress"></p>
+      <ul class="leopard-notes__list" id="leopardList"></ul>
+      <p class="leopard-notes__hint" hidden>Кое-где по странице прячутся ещё…</p>
+    </div>
+  </div>
+
+  <!-- Салют сердечек + надпись -->
+  <div class="love-overlay" id="loveOverlay" aria-hidden="true">
+    <span class="love-overlay__text">Я тебя люблю</span>
+  </div>
+
+  <!-- ============ ПРОЛОГ ============ -->
+  <section class="chapter chapter--prologue" id="prologue" data-sky="dawn">
+    <!-- === WOW-АНИМАЦИИ v1: дышащее сердце за счётчиком === -->
+    <div class="wow-heart" aria-hidden="true"></div>
+    <div class="chapter__inner">
+      <p class="prologue__eyebrow" data-reveal>Наша история · с 17 июня 2026</p>
+      <h1 class="prologue__title shimmer" data-reveal>Тасик<br>и<br>Анечка</h1>
+
+      <div class="timer" id="timer" data-reveal>
+        <div class="timer__item"><span id="tDays">0</span><small>дней</small></div>
+        <div class="timer__dot">·</div>
+        <div class="timer__item"><span id="tHours">0</span><small>часов</small></div>
+        <div class="timer__dot">·</div>
+        <div class="timer__item"><span id="tMinutes">0</span><small>минут</small></div>
+      </div>
+
+      <p class="prologue__line" data-reveal>
+        Всё началось задолго до этого счётчика —
+        с первой парты, одного вальса и одного сообщения в 23:25.
+      </p>
+    </div>
+    <a href="#school" class="prologue__scroll" data-goto aria-label="Листайте вниз">↓</a>
+  </section>
+
+  <!-- ============ ГЛАВА «С ПЕРВОЙ ПАРТЫ» ============ -->
+  <section class="chapter chapter--school" id="school" data-sky="winter" data-paws>
+    <div class="chapter__inner">
+      <p class="chapter__eyebrow" data-reveal>Глава 1 · задолго до всего</p>
+      <h2 class="chapter__title" data-reveal>С первой парты</h2>
+      <p class="chapter__text" data-reveal>
+        Знакомы с 1 класса, но реально знаем друг друга всего меньше года.
+      </p>
+      <p class="chapter__text" data-reveal>
+        Ты мне нравилась с 8 класса. Я не скрывал этого, но и ничего не делал, чтобы это переросло в отношения до одного момента...
+      </p>
+      <p class="chapter__whisper" data-reveal>
+        Но в один момент всё изменилось
+      </p>
+      <!-- === LEOPARD HUNT v1: спрятанный леопардик === -->
+      <button type="button" class="leopard-hide" data-leo="1" aria-label="Найди меня">🐆</button>
+    </div>
+  </section>
+
+  <!-- ============ ГЛАВА «8 МАРТА» ============ -->
+  <section class="chapter chapter--march8" id="march8" data-sky="spring">
+    <div class="chapter__inner">
+      <p class="chapter__eyebrow" data-reveal>Глава 2 · 8 марта 2026</p>
+      <h2 class="chapter__title" data-reveal>Спонтанные цветы</h2>
+      <p class="chapter__text" data-reveal>
+        От твоей подруги услышал, что ты хочешь тюльпаны на 8 марта, пусть это было в шутку, но для меня - нет
+      </p>
+
+      <div class="photo-row photo-row--centered" data-reveal>
+        <figure class="photo photo--centered" data-reveal>
+          <img class="photo__img" src="img/march8-1.jpg"></img>
+          <figcaption class="photo__caption">Надеюсь, тебе тогда было приятно</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+<!-- ============ ГЛАВА «ПЕРВОЕ СВИДАНИЕ» ============ -->
+  <section class="chapter chapter--date" id="date" data-sky="day">
+    <div class="chapter__inner">
+      <p class="chapter__eyebrow" data-reveal>Глава 3 · первое свидание</p>
+      <h2 class="chapter__title" data-reveal>     Самая неловкая      прогулка</h2>
+      <p class="chapter__text" data-reveal>
+        Первая наша прогулка, где страшно было даже обнять тебя
+      </p>
+      <p class="chapter__text" data-reveal>
+        Мы шли и говорили обо всём и ни о чём. Я запомнил не маршрут —
+        запомнил тот самый запах твоих духов, который теперь
+        узнаю везде.
+      </p>
+
+      <p class="chapter__whisper" data-reveal>
+        Мы ещё гуляли. Гуляли много. А потом — как будто кто-то выключил свет.
+      </p>
+    </div>
+  </section>
+
+<!-- ============ ГЛАВА «ОТДАЛЕНИЕ» ============ -->
+  <section class="chapter chapter--gray" id="gray" data-sky="gray">
+    <div class="chapter__inner">
+      <p class="chapter__eyebrow" data-reveal>Глава 4 · стадион</p>
+      <blockquote class="gray__quote" data-reveal>
+        Фраза - «Наверное, ты мне не нравишься»
+      </blockquote>
+      <p class="chapter__text" data-reveal>
+        Я аж побледнел. Но сказал, что мне без разницы.
+        Это была ложь, за которую я расплачивался неделями тишины.
+      </p>
+      <p class="chapter__text" data-reveal>
+        Всё зашло в тупик. И как будто ничего и не было
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ ГЛАВА «ВАЛЬС» ============ -->
+  <section class="chapter chapter--waltz" id="waltz" data-sky="waltz">
+    <div class="chapter__inner chapter__inner--wide">
+      <p class="chapter__eyebrow" data-reveal>Глава 5 · 26 мая 2026</p>
+      <h2 class="chapter__title" data-reveal>Вальс</h2>
+      <p class="chapter__text" data-reveal>
+        Репетиции выпускного. Мы кружились в паре — и каждый раз,
+        когда музыка заканчивалась, мне не хотелось отпускать твою руку.
+      </p>
+      <p class="chapter__text" data-reveal>
+        26 мая, после вальса, я думал это конец, но жизнь решила иначе..
+      </p>
+
+      <!-- ВИДЕО: впиши путь к файлу в src. Остальное — оформление готово -->
+       <figure class="video-frame" data-reveal>
+        <div style="position:relative;">
+          <video id="waltzVideo" class="video-frame__video" playsinline preload="metadata">
+            <source src="video/waltz.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="video-frame__bigplay" id="videoBigPlay" aria-label="Смотреть">▶</button>
+        </div>
+        <div class="video-frame__controls">
+          <button type="button" class="vbtn" id="videoPlay" aria-label="Играть/пауза">▶</button>
+          <button type="button" class="vbtn" id="videoMute" aria-label="Звук">🔊</button>
+          <input type="range" class="vseek" id="videoSeek" value="0" min="0" max="100" step="0.1" aria-label="Перемотка">
+          <span class="vtime" id="videoTime">0:00</span>
+        </div>
+        <figcaption class="video-frame__caption">Наш вальс, после которого казалось, что на этом всё</figcaption>
+      </figure>
+    </div>
+  </section>
+
+ <!-- ============ ГЛАВА «27 МАЯ, 23:25» ============ -->
+  <section class="chapter chapter--may27" id="may27" data-sky="midnight">
+    <div class="chapter__inner">
+      <p class="chapter__eyebrow" data-reveal>Глава 6 · 27 мая, 23:25</p>
+      <h2 class="chapter__title" data-reveal>«Я тебя люблю»</h2>
+      <p class="chapter__subtitle" data-reveal>
+        Час, когда смелость заканчивается вместе с днём
+      </p>
+
+      <div class="phone" data-reveal>
+        <div class="phone__chat" id="chatMay" aria-live="polite"></div>
+      </div>
+
+      <p class="chapter__whisper" data-reveal>
+        Через минуту я написал: «Извини, ерундину написал». <br>
+        Но шёпотом сам себе признался: это была не ерунда.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ============ ГЛАВА «13 ИЮНЯ» ============ -->
+  <section class="chapter chapter--june13" id="june13" data-sky="clearing">
+    <div class="chapter__inner chapter__inner--wide">
+      <p class="chapter__eyebrow" data-reveal>Глава 7 · 13 июня 2026</p>
+      <h2 class="chapter__title" data-reveal>Возвращение 11:22</h2>
+      <p class="chapter__subtitle" data-reveal>
+        Казалось — всё. Оказалось — ничего ещё не началось
+      </p>
+
+      <!-- СЦЕНА ЧАТА: вписывай свои сообщения в массив JuneScript
+           в файле our-history.js -->
+      <div class="phone" data-reveal>
+        <div class="phone__chat" id="chatJune" aria-live="polite"></div>
+      </div>
+
+      <button type="button" class="btn-ghost" id="chatReplay" data-reveal>Перечитать заново</button>
+
+      <div class="photo-row" data-reveal>
+        <figure class="photo" data-reveal>
+          <img class="photo__img" src="img/june13-1.jpg" alt="Подпиши этот кадр" loading="lazy">
+          <figcaption class="photo__caption">Фотосессия</figcaption>
+        </figure>
+        <figure class="photo" data-reveal>
+          <img class="photo__img" src="img/june13-2.jpg" alt="Подпиши этот кадр" loading="lazy">
+          <figcaption class="photo__caption">В этот день</figcaption>
+        </figure>
+        <figure class="photo" data-reveal>
+          <img class="photo__img" src="img/june13-3.jpg" alt="Подпиши этот кадр" loading="lazy">
+          <figcaption class="photo__caption">Перед новым началом</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ГЛАВА «17 ИЮНЯ. ПАРК» — КУЛЬМИНАЦИЯ ============ -->
+  <section class="chapter chapter--park" id="park" data-sky="sunset">
+    <div class="chapter__inner">
+      <p class="chapter__eyebrow" data-reveal>Глава 8 · 17 июня 2026 · 23:44</p>
+      <h2 class="chapter__title" data-reveal>Парк</h2>
+      <p class="chapter__text" data-reveal>
+        Вечер. Долгий разговор, который не хотелось заканчивать.
+        В какой-то момент всё стало просто и ясно:
+      </p>
+      <!-- === WOW-АНИМАЦИИ v1: редкий блик по фразе === -->
+      <p class="chapter__big wow-sheen" data-reveal>
+        Мы — вместе.
+      </p>
+      <p class="park__day" data-reveal>
+        Сегодня — <span id="dayNumber">1</span>-й день. И каждый следующий — тоже наш.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ ГЛАВА «2 ИЮЛЯ. ДОРОГА» ============ -->
+  <section class="chapter chapter--kostroma" id="kostroma" data-sky="road">
+    <div class="chapter__inner">
+      <p class="chapter__eyebrow" data-reveal>Глава 9 · 2 июля 2026</p>
+      <h2 class="chapter__title" data-reveal>Дорога из Костромы</h2>
+      <p class="chapter__text" data-reveal>
+        Два часа, сто километров, шум дороги 
+      </p>
+      <p class="chapter__whisper" data-reveal>
+        Первый поцелуй. Всё, что было до него, — репетиции.
+      </p>
+      <!-- === LEOPARD HUNT v1: спрятанный леопардик-тень в ночи === -->
+      <button type="button" class="leopard-hide leopard-hide--night" data-leo="3" aria-label="Найди меня">🐆</button>
+
+      <div class="photo-row photo-row--centered" data-reveal>
+        <figure class="photo photo--centered" data-reveal>
+          <img class="photo__img" src="img/road-1.jpg" alt="">
+          <figcaption class="photo__caption">Это была первая наша поездка</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ГЛАВА «22:44» ============ -->
+  <section class="chapter chapter--plans" id="plans" data-sky="starry">
+    <div class="chapter__inner">
+      <p class="chapter__eyebrow" data-reveal>Глава 10 · 22:44</p>
+      <h2 class="chapter__title" data-reveal>Планы</h2>
+      <p class="chapter__text" data-reveal>
+        В этой песне поётся: «у меня на тебя есть особые планы».
+        22:44 — это не просто время. Это про то, что я здесь — надолго.
+      </p>
+
+      <div class="now-playing" data-reveal>
+        <div class="now-playing__disc" id="disc"></div>
+        <div class="now-playing__meta">
+          <span class="now-playing__track">Планы</span>
+          <span class="now-playing__artist">Владимир Клявин</span>
+        </div>
+        <!-- === LEOPARD HUNT v1: спрятанный леопардик у пластинки === -->
+        <button type="button" class="leopard-hide leopard-hide--disc" data-leo="4" aria-label="Найди меня">🐆</button>
+      </div>
+      <p class="chapter__whisper" data-reveal>
+        Слушай. Плеер внизу экрана — с вами всю дорогу.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ КАРТА МЕСТ ============ -->
+  <section class="chapter chapter--map" id="map" data-sky="mapday">
+    <div class="chapter__inner chapter__inner--wide">
+      <p class="chapter__eyebrow" data-reveal>Глава 11 · места</p>
+      <h2 class="chapter__title" data-reveal>Карта наших мест</h2>
+      <p class="chapter__subtitle" data-reveal>
+        Маршрут рисуется, пока вы смотрите. Нажмите на точку — вспомним.
+      </p>
+
+      <div class="map" data-reveal>
+        <svg class="map__svg" viewBox="0 0 400 620" aria-label="Карта наших мест">
+          <path id="routePath" class="map__route"
+                d="M200 570 C 120 520, 280 480, 200 430 S 120 340, 200 290 S 280 200, 200 150 S 130 80, 200 40"/>
+          <!-- Точки: тап — карточка воспоминания -->
+          <g class="map__point" data-place="school">
+            <circle cx="200" cy="570" r="9"/><text x="220" y="574">Школа</text>
+          </g>
+          <g class="map__point" data-place="stadium">
+            <circle cx="200" cy="500" r="9"/><text x="220" y="504">Стадион 'Спатак'</text>
+          </g>
+          <g class="map__point" data-place="waltz">
+            <circle cx="200" cy="430" r="9"/><text x="220" y="434">Последний звонок</text>
+          </g>
+          <g class="map__point" data-place="park">
+            <circle cx="200" cy="290" r="9"/><text x="220" y="294">Парк Белинского</text>
+          </g>
+          <g class="map__point" data-place="road">
+            <circle cx="200" cy="150" r="9"/><text x="220" y="154">Дорога домой</text>
+          </g>
+        </svg>
+        <div class="map__card" id="mapCard" hidden>
+          <h3 class="map__card-title" id="mapCardTitle"></h3>
+          <p class="map__card-text" id="mapCardText"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <!-- ============ ФИНАЛ: ПИСЬМО ============ -->
+  <section class="chapter chapter--final" id="final" data-sky="love">
+    <div class="chapter__inner">
+      <h2 class="final__title" data-reveal>Спасибо, родная</h2>
+
+      <!-- Рукописное письмо: пишется на глазах -->
+      <div class="letter" id="letter" data-reveal>
+        <p class="letter__text">
+          Спасибо тебе большое, что ты у меня есть.
+          Столько всего хорошего и плохого у нас было —
+          и мы прошли и будем проходить всё вместе.
+        </p>
+        <p class="letter__text">Я тебя люблю!</p>
+      </div>
+
+      <svg class="final__sign" id="sign" viewBox="0 0 220 60" aria-hidden="true">
+        <path d="M10 45 C 30 10, 50 10, 62 35 S 95 55, 110 30 S 145 10, 158 35 S 195 45, 210 20"
+              fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <!-- === LEOPARD HUNT v1: спрятанный леопардик под росчерком === -->
+      <button type="button" class="leopard-hide leopard-hide--sign" data-leo="5" aria-label="Найди меня">🐆</button>
+      <p class="final__names" data-reveal>Тасик &amp; Анечка</p>
+
+      <div class="timer timer--big" id="timerBig" data-reveal>
+        <div class="timer__item"><span id="bDays">0</span><small>дней</small></div>
+        <div class="timer__dot">·</div>
+        <div class="timer__item"><span id="bHours">0</span><small>часов</small></div>
+        <div class="timer__dot">·</div>
+        <div class="timer__item"><span id="bMinutes">0</span><small>минут</small></div>
+      </div>
+
+      <p class="final__status" data-reveal>У меня на тебя есть особые планы</p>
+    </div>
+  </section>
+
+  <!-- ============ АУДИО И ПЛЕЕР ============ -->
+  <!-- Впишите путь к треку в src (папка audio рядом со страницей) -->
+  <audio id="bgAudio" src="audio/plans.mp3" preload="auto"></audio>
+
+  <div class="player" id="player">
+    <button type="button" class="player__btn" id="audioRestart" aria-label="С начала">↺</button>
+    <button type="button" class="player__btn player__btn--main" id="audioPlay" aria-label="Играть/пауза">▶</button>
+    <input type="range" class="player__seek" id="audioSeek" value="0" min="0" max="100" step="0.1" aria-label="Прогресс трека">
+    <span class="player__time" id="audioTime">0:00</span>
+  </div>
+
+  <!-- Лайтбокс для фото -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox__img" id="lightboxImg"></div>
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Закрыть">×</button>
+  </div>
+
+  <script src="our-history.js" defer></script>
+</body>
+</html>
