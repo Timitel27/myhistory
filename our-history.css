@@ -1,3 +1,5 @@
+
+
 /* ============================================================
    «НАША ИСТОРИЯ» — стили (мобильный приоритет)
    1) Переменные, база
@@ -1032,4 +1034,3 @@ html.js .wow-parallax {
 /* === PHOTO TILT v1 === */
 .photo { will-change: transform; transition: box-shadow .4s; }
 .photo:hover { box-shadow: 0 24px 48px rgba(42, 16, 32, .28); }
-
