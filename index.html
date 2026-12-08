@@ -28,13 +28,13 @@
     <div class="lock__panel lock__panel--right" aria-hidden="true"></div>
 
     <div class="lock__card">
-      <p class="lock__eyebrow">Только для двоих</p>
+      <p class="lock__eyebrow">вход только для двоих</p>
 
       <!-- Шаг 1 -->
       <div class="lock__step is-active" data-step="0">
         <p class="lock__q">Когда начались наши отношения?</p>
         <input type="text" class="lock__input" id="lockInput0"
-               placeholder="Например: 17 июня 2026" autocomplete="off">
+               placeholder="Дата, когда всё началось" autocomplete="off">
         <button type="button" class="lock__btn" data-check="0">Открыть</button>
         <p class="lock__hint" hidden>Подсказка: летний вечер, парк, почти полночь…</p>
         <p class="lock__error" aria-live="polite"></p>
@@ -44,7 +44,7 @@
       <div class="lock__step" data-step="1">
         <p class="lock__q">Как я тебя называю?</p>
         <input type="text" class="lock__input" id="lockInput1"
-               placeholder="Одно тёплое слово…" autocomplete="off">
+               placeholder="Одно слово, которое раньше бесило" autocomplete="off">
         <button type="button" class="lock__btn" data-check="1">Дальше</button>
         <p class="lock__hint" hidden>Подсказка: это зверь в пятнах 🐆</p>
         <p class="lock__error" aria-live="polite"></p>
@@ -54,7 +54,7 @@
       <div class="lock__step" data-step="2">
         <p class="lock__q">Что означает 22:44?</p>
         <input type="text" class="lock__input" id="lockInput2"
-               placeholder="Подсказка скрыта в звуке…" autocomplete="off">
+               placeholder="Эта строчка выражает суть песни" autocomplete="off">
         <button type="button" class="lock__btn" data-check="2">Последний шаг</button>
         <p class="lock__hint" hidden>Подсказка: Вспомни текст песни</p>
         <p class="lock__error" aria-live="polite"></p>
@@ -298,7 +298,7 @@
         Два часа, сто километров, шум дороги 
       </p>
       <p class="chapter__whisper" data-reveal>
-        Первый поцелуй. Всё, что было до него, — репетиции.
+        Первый поцелуй, который запомнится надолго
       </p>
       <!-- === LEOPARD HUNT v1: спрятанный леопардик-тень в ночи === -->
       <button type="button" class="leopard-hide leopard-hide--night" data-leo="3" aria-label="Найди меня">🐆</button>
@@ -343,7 +343,7 @@
       <p class="chapter__eyebrow" data-reveal>Глава 11 · места</p>
       <h2 class="chapter__title" data-reveal>Карта наших мест</h2>
       <p class="chapter__subtitle" data-reveal>
-        Маршрут рисуется, пока вы смотрите. Нажмите на точку — вспомним.
+        Маршрут рисуется, пока вы смотрите. Нажми на точку — вспомним.
       </p>
 
       <div class="map" data-reveal>
@@ -396,8 +396,6 @@
         <path d="M10 45 C 30 10, 50 10, 62 35 S 95 55, 110 30 S 145 10, 158 35 S 195 45, 210 20"
               fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
-      <!-- === LEOPARD HUNT v1: спрятанный леопардик под росчерком === -->
-      <button type="button" class="leopard-hide leopard-hide--sign" data-leo="5" aria-label="Найди меня">🐆</button>
       <p class="final__names" data-reveal>Тасик &amp; Анечка</p>
 
       <div class="timer timer--big" id="timerBig" data-reveal>
