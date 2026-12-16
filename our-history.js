@@ -598,6 +598,10 @@ document.addEventListener('DOMContentLoaded', () => {
    ===================================================== */
 document.addEventListener('DOMContentLoaded', () => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* === STABILIZE v1 === на тач-устройствах/узких экранах параллакс
+     заголовков отключён: заголовки не смещаются при скролле и при
+     появлении/скрытии адресной строки браузера */
+  const noParallax = window.matchMedia('(hover: none), (max-width: 720px)').matches;
 
   /* --- 1. Линия прогресса просмотра + 2. параллакс заголовков --- */
   const wowProgress = document.getElementById('wowProgress');
@@ -621,7 +625,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       wowProgress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     }
-    if (reduceMotion) return;
+    if (reduceMotion || noParallax) return;
     const mid = window.innerHeight / 2;
     wowTitles.forEach(el => {
       if (!wowReady.has(el)) return;
