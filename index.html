@@ -99,7 +99,11 @@
         <div class="timer__item"><span id="tHours">0</span><small>часов</small></div>
         <div class="timer__dot">·</div>
         <div class="timer__item"><span id="tMinutes">0</span><small>минут</small></div>
+        <!-- === HALFYEAR v1 === -->
+        <span class="timer__badge" aria-hidden="true">полгода</span>
       </div>
+      <!-- === HALFYEAR v1: строка появляется с 17.12.2026 === -->
+      <p class="timer-note">…и это только полгода 💛</p>
 
       <p class="prologue__line" data-reveal>
         Всё началось задолго до этого счётчика —
@@ -343,7 +347,7 @@
       <p class="chapter__eyebrow" data-reveal>Глава 11 · места</p>
       <h2 class="chapter__title" data-reveal>Карта наших мест</h2>
       <p class="chapter__subtitle" data-reveal>
-        На этом марщруте - места начала наших отношений. Нажми на точку — вспомним.
+        Маршрут рисуется, пока вы смотрите. Нажми на точку — вспомним.
       </p>
 
       <div class="map" data-reveal>
@@ -375,6 +379,31 @@
     </div>
   </section>
 
+  
+  <!-- ============ === HALFYEAR v1 === ГЛАВА-ОТКРЫТКА «ПОЛГОДА» ============ -->
+  <!-- === HALFYEAR v2: своя фаза неба, как у остальных глав — переход 1.6s через слой #sky === -->
+  <section class="chapter chapter--halfyear" id="halfyear" data-sky="halfyear">
+    <div class="hy-sparks" id="hySparks" aria-hidden="true"></div>
+    <!-- === HALFYEAR v2 === временная ленточка, видна только при body.festive -->
+    <span class="hy-soon" aria-hidden="true">скоро 💛</span>
+    <div class="chapter__inner">
+      <p class="chapter__eyebrow" data-reveal>17 декабря 2026</p>
+      <h2 class="chapter__title halfyear__title" data-reveal>Полгода — целых полгода</h2>
+
+      <div class="hy-rule" aria-hidden="true"></div>
+
+      <p class="chapter__text" data-reveal>
+        Здесь твои слова: два-три предложения о том, какими были эти полгода.
+      </p>
+      <p class="chapter__text" data-reveal>
+        И ещё одно — о том, что ты чувствуешь сейчас, стоя на этой дате.
+      </p>
+
+      <div class="hy-hearts" data-reveal aria-hidden="true">
+        <span>♥</span><span>✦</span><span>♥</span><span>✦</span><span>♥</span><span>✦</span>
+      </div>
+    </div>
+  </section>
 
   
   <!-- ============ ФИНАЛ: ПИСЬМО ============ -->
@@ -409,6 +438,7 @@
       <p class="final__status" data-reveal>У меня на тебя есть особые планы</p>
     </div>
   </section>
+
 
   <!-- ============ АУДИО И ПЛЕЕР ============ -->
   <!-- Впишите путь к треку в src (папка audio рядом со страницей) -->
