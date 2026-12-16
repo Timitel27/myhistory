@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const LOCK_ANSWERS = [
     /17.*(06|6\.[06]|июн)|июн.*17|17\.0?6/i,   // «17 июня», «17.06.2026» и т.п.
     /леопард/i,                                  // «Леопардик», «леопардесса»
-    /план/i
+    /план/i 
   ];
   const LOCK_HINTS = [
     'Подсказка: летний вечер, парк, почти полночь…',
@@ -735,3 +735,169 @@ function initPhotoTilt() {
 }
 
 document.addEventListener('DOMContentLoaded', initPhotoTilt);
+
+// === HALFYEAR v1 ===
+// Оформление «Полгода». Отдельный слушатель: существующая логика не тронута.
+document.addEventListener('DOMContentLoaded', () => {
+  // 183-й день отсчитывается от 17.06.2026 23:44 — тот же момент в 17.12.2026
+  const HALFYEAR_AT = new Date(2026, 11, 17, 23, 44).getTime();
+
+  // Бейдж и строка под счётчиком: класс только добавляется, поэтому fade-in
+  // происходит один раз и не мигает
+  const markHalfYear = () => {
+    if (Date.now() >= HALFYEAR_AT) document.body.classList.add('is-halfyear');
+  };
+  markHalfYear();
+
+  const section = document.getElementById('halfyear');
+  if (!section) return;
+
+  // Искры главы: механизм .pt--spark, но локальный и золотой
+  const sparkBox = document.getElementById('hySparks');
+  if (sparkBox) {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 8; i++) {
+      const s = document.createElement('span');
+      s.className = 'pt pt--spark';
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.animationDuration = (14 + Math.random() * 10) + 's';
+      s.style.animationDelay = (-Math.random() * 20) + 's';
+      frag.appendChild(s);
+    }
+    sparkBox.appendChild(frag);
+  }
+
+  // Анимация искр идёт только пока глава в зоне видимости
+  new IntersectionObserver((entries) => {
+    entries.forEach(en => section.classList.toggle('is-live', en.isIntersecting));
+  }, { threshold: 0.15 }).observe(section);
+
+  // Салют: один раз за сессию при первом входе в главу
+  const store = {
+    get() { try { return sessionStorage.getItem('halfyearCelebrated'); } catch (e) { return null; } },
+    set() { try { sessionStorage.setItem('halfyearCelebrated', '1'); } catch (e) { /* приватный режим */ } }
+  };
+  if (store.get()) return;
+  new IntersectionObserver((entries, obs) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      obs.disconnect();
+      store.set();
+      for (let i = 0; i < 14; i++) {
+        const h = document.createElement('span');
+        h.className = 'fly-heart fly-heart--gold';
+        h.textContent = i % 2 ? '✦' : '♥';
+        h.style.left = (10 + Math.random() * 80) + 'vw';
+        h.style.bottom = (18 + Math.random() * 45) + 'vh';
+        h.style.fontSize = (12 + Math.random() * 16) + 'px';
+        h.style.animationDuration = '1.5s';
+        h.style.animationDelay = (Math.random() * 0.3) + 's';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1900);
+      }
+    });
+  }, { threshold: 0.3 }).observe(section);
+});
+
+// === HALFYEAR v2 ===
+// Временный праздничный режим до 17 декабря. Весь временный декор
+// включается классом body.festive и выключается тем же классом.
+document.addEventListener('DOMContentLoaded', () => {
+  const HALFYEAR = new Date(2026, 11, 17); // месяц 11 = декабрь, счёт с нуля!
+  const isHalfyearNow = new Date() >= HALFYEAR;
+  const festiveMode = !isHalfyearNow; // чтобы выключить праздничный режим вручную — поставь здесь false
+  const halfyearAt = HALFYEAR.getTime();
+
+  const badge = document.querySelector('.timer__badge');
+  const sparkBox = document.getElementById('hySparks');
+  let wasFestive = false;
+  let fadeTimer = null;
+
+  // Дополнительные искры (9–14): CSS прячет их без body.festive
+  if (sparkBox && festiveMode) {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 6; i++) {
+      const s = document.createElement('span');
+      s.className = 'pt pt--spark';
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.animationDuration = (14 + Math.random() * 10) + 's';
+      s.style.animationDelay = (-Math.random() * 20) + 's';
+      frag.appendChild(s);
+    }
+    sparkBox.appendChild(frag);
+  }
+
+  function setBadge(text, fade) {
+    if (!badge || badge.dataset.text === text) return;
+    badge.dataset.text = text;
+    if (!fade) {
+      clearTimeout(fadeTimer);
+      badge.classList.remove('is-fading');
+      badge.textContent = text;
+      return;
+    }
+    badge.classList.add('is-fading');
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(() => {
+      badge.textContent = text;
+      badge.classList.remove('is-fading');
+    }, 1000);
+  }
+
+  function updateHalfyearMode() {
+    const now = Date.now();
+    const festiveNow = festiveMode && now < halfyearAt;
+    document.body.classList.toggle('festive', festiveNow);
+    document.body.classList.toggle('is-halfyear', now >= halfyearAt);
+
+    if (festiveNow) {
+      const rem = halfyearAt - now;
+      const h = Math.floor(rem / 3600000);
+      const m = Math.floor((rem % 3600000) / 60000);
+      setBadge('до полугода осталось ' + h + 'ч ' + m + 'мин', false);
+    } else if (now >= halfyearAt) {
+      // после 17 декабря (или если режим выключен вручную и дата наступила)
+      setBadge('…и это только полгода 💛', wasFestive);
+    }
+    wasFestive = festiveNow;
+
+    // точный переход в полночь, если вкладка открыта
+    const msToMidnight = halfyearAt - now;
+    if (festiveMode && msToMidnight > 0) {
+      setTimeout(updateHalfyearMode, msToMidnight + 50);
+    }
+  }
+
+  updateHalfyearMode();
+  setInterval(updateHalfyearMode, 60000); // живой отсчёт раз в минуту
+});
+
+// === SKY FADE v1 ===
+// CSS transition не умеет плавно менять linear-gradient (и число
+// цветовых остановок у фаз разное), поэтому смену фазы неба делаем
+// кроссфейдом: поверх нового фона кладём слой со старым фоном и
+// плавно гасим его opacity за 1.6s. Существующая логика фаз не тронута.
+document.addEventListener('DOMContentLoaded', () => {
+  const skyEl = document.getElementById('sky');
+  if (!skyEl) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let prevBg = getComputedStyle(skyEl).backgroundImage;
+
+  new MutationObserver(() => {
+    const nextBg = getComputedStyle(skyEl).backgroundImage;
+    if (nextBg === prevBg) return;
+    if (!reduceMotion) {
+      const fade = document.createElement('div');
+      fade.className = 'sky-fade';
+      fade.setAttribute('aria-hidden', 'true');
+      fade.style.backgroundImage = prevBg;
+      skyEl.insertAdjacentElement('afterend', fade);
+      /* форсируем старт перехода на следующем кадре */
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => { fade.style.opacity = '0'; });
+      });
+      setTimeout(() => fade.remove(), 1700);
+    }
+    prevBg = nextBg;
+  }).observe(skyEl, { attributes: true, attributeFilter: ['data-phase'] });
+});
