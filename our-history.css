@@ -1210,3 +1210,88 @@ body.festive .hy-soon { display: inline-block; }
   opacity: 1;
   transition: opacity 1.6s ease;
 }
+
+/* ============================================================
+   === STABILIZE v1 ===
+   Устранение самопроизвольного «дрожания» страницы на мобильных.
+   Только точечные переопределения; существующие правила не удалены.
+   ============================================================ */
+
+/* 1. Динамическая высота вьюпорта: адресная строка больше не дёргает
+   секции (100vh — с фолбэком для старых браузеров) */
+body.is-locked { height: 100vh; height: 100dvh; }
+.chapter { min-height: 100vh; min-height: 100dvh; }
+
+/* 2. overflow-x: clip вместо hidden — body не становится скролл-контейнером,
+   поэтому position: fixed (плеер, сердечко) не «плывёт» при скролле */
+html { overflow-x: hidden; overflow-x: clip; }
+body { overflow-x: clip; }
+
+/* 3. Плеер: намертво прибит к низу с учётом safe-area, без анимаций
+   и transition на самом блоке; отдельный слой — меньше перерисовок */
+.player {
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translate3d(-50%, 0, 0);
+  animation: none !important;
+  transition: none;
+}
+
+/* 4. Сердечко-пасхалка: статично до клика. Ховер-scale только для мыши,
+   на тач-устройствах «залипший» :hover больше не дёргает кнопку */
+.corner-btn--heart {
+  animation: none !important;
+  transform: translateZ(0);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: none), (pointer: coarse) {
+  .corner-btn:hover,
+  .corner-btn:active { transform: none; box-shadow: none; }
+  .corner-btn--heart:hover,
+  .corner-btn--heart:active { transform: translateZ(0); }
+}
+
+/* 5. Страховка к JS-флагу: на мобильных параллакс заголовков выключен */
+@media (max-width: 720px), (hover: none) {
+  .wow-parallax { transform: none !important; }
+}
+
+/* 6. Финальный блок: центрирование по горизонтали и вертикали.
+   data-reveal, письмо по буквам и росчерк не затронуты. */
+.chapter--final {
+  padding: 0 0 20vh;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.chapter--final .chapter__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+  width: 100%;
+  max-width: 620px;
+}
+.chapter--final .letter { width: 100%; }
+.chapter--final .letter__text {
+  max-width: 34ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+.chapter--final .final__title,
+.chapter--final .final__names,
+.chapter--final .final__sign,
+.chapter--final .timer--big,
+.chapter--final .final__status {
+  align-self: center;
+  max-width: 100%;
+}
+.chapter--final .final__sign { height: auto; }
+.chapter--final .final__status { white-space: normal; }
+
+@media (max-width: 380px) {
+  .chapter--final .chapter__inner { padding: 48px 16px; }
+  .chapter--final .final__status { padding-left: 18px; padding-right: 18px; }
+}
