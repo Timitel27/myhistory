@@ -1,5 +1,3 @@
-
-
 /* ============================================================
    «НАША ИСТОРИЯ» — стили (мобильный приоритет)
    1) Переменные, база
@@ -1031,6 +1029,184 @@ html.js .wow-parallax {
 }
 
 
+/* ============================================================
+   === HALFYEAR v1 ===
+   Оформление «Полгода» (с 17.12.2026). Только дополнения:
+   бейдж у счётчика, глава-открытка, золотые акценты, искры.
+   ============================================================ */
+
+:root {
+  --gold: #d4a94e;
+}
+
+/* Бейдж: position:absolute — не сдвигает вёрстку при появлении */
+.timer { position: relative; }
+.timer__badge {
+  position: absolute; top: -12px; right: -10px;
+  padding: 4px 12px; border-radius: 50px;
+  font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+  color: #6b4a12;
+  background: linear-gradient(120deg, #f6e3b4, var(--gold));
+  box-shadow: 0 6px 16px rgba(212, 169, 78, .35);
+  opacity: 0; transform: translateY(4px);
+  transition: opacity .8s ease, transform .8s ease;
+  pointer-events: none;
+}
+body.is-halfyear .timer__badge { opacity: 1; transform: none; }
+
+/* Мягкая строка под цифрами: резервирует высоту заранее — без «прыжка» */
+.timer-note {
+  min-height: 1.6em; margin-top: 14px;
+  font-family: var(--font-hand); font-size: 1.3rem;
+  color: #8a6a2a;
+  opacity: 0; transition: opacity 1.2s ease;
+}
+body.is-halfyear .timer-note { opacity: 1; }
+
+/* Глава-открытка */
+.chapter--halfyear {
+  background: linear-gradient(170deg, #fff8e6, #fdeec9 55%, #f7e2b4);
+  padding-bottom: 24vh; /* не уходит под фиксированный плеер */
+}
+.chapter--halfyear .chapter__inner { position: relative; z-index: 3; }
+.halfyear__title {
+  color: #6b4a12;
+  text-shadow: 0 0 22px rgba(212, 169, 78, .45); /* один мягкий блик, без анимации */
+}
+.hy-rule {
+  width: 120px; height: 1px; margin: 0 auto 26px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.chapter--halfyear .chapter__text { color: #5c4326; }
+
+/* Декоративный ряд: по одной фигуре с задержкой 150 мс */
+.hy-hearts {
+  display: flex; justify-content: center; gap: 18px;
+  margin-top: 30px;
+}
+.hy-hearts span {
+  font-size: 1.1rem; color: var(--gold);
+  opacity: 0; transform: translateY(8px) scale(.6);
+}
+.hy-hearts.is-visible span {
+  animation: hyPop .5s cubic-bezier(.2, .9, .3, 1.3) forwards;
+}
+.hy-hearts span:nth-child(1) { animation-delay: 0ms; }
+.hy-hearts span:nth-child(2) { animation-delay: 150ms; }
+.hy-hearts span:nth-child(3) { animation-delay: 300ms; }
+.hy-hearts span:nth-child(4) { animation-delay: 450ms; }
+.hy-hearts span:nth-child(5) { animation-delay: 600ms; }
+.hy-hearts span:nth-child(6) { animation-delay: 750ms; }
+@keyframes hyPop {
+  to { opacity: 1; transform: none; }
+}
+
+/* Искры внутри главы: механизм .pt--spark, но золотой и локальный */
+.hy-sparks {
+  position: absolute; inset: 0; z-index: 1;
+  overflow: hidden; pointer-events: none;
+}
+.hy-sparks .pt--spark {
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(212, 169, 78, .9);
+  animation-play-state: paused; /* старт и стоп — через IntersectionObserver */
+}
+.chapter--halfyear.is-live .hy-sparks .pt--spark { animation-play-state: running; }
+
+/* Одноразовый салют: переиспользует heartFly, но золотой */
+.fly-heart--gold { color: var(--gold); }
+
 /* === PHOTO TILT v1 === */
 .photo { will-change: transform; transition: box-shadow .4s; }
 .photo:hover { box-shadow: 0 24px 48px rgba(42, 16, 32, .28); }
+
+/* ============================================================
+   === HALFYEAR v2 ===
+   1) Плавные стыки секции halfyear с соседними главами.
+      Соседи в разметке: перед ней #map (небо mapday), после —
+      #final (небо love). Верх begins цветом mapday, низ уходит
+      в love. Шторки — ::before / ::after, без рамок и теней.
+   2) Временный праздничный режим до 17.12.2026 через body.festive:
+      мерцание, дополнительные искры, ленточка «скоро».
+   ============================================================ */
+
+/* --- Задача 1: бесшовный переход цвета --- */
+/* v2.1: секция прозрачна — цвет даёт фиксированный слой #sky с
+   переходом 1.6s, как у остальных глав. Своя фаза data-sky="halfyear".
+   Старый градиент и шторки отключены (переопределены здесь же). */
+.chapter--halfyear {
+  margin-top: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+.chapter--halfyear::before,
+.chapter--halfyear::after { display: none; }
+
+/* Фаза неба «halfyear»: тёплый кремово-золотой, мягко соседний
+   с mapday (до) и love (после). Переход background 1.6s — общий для .sky. */
+.sky[data-phase="halfyear"] {
+  background: linear-gradient(170deg, #fdf3e0, #f9e8c8 45%, #efd9ac);
+}
+/* Лепестковый слой: тёплый золотистый оттенок в этой фазе */
+.wow-petals[data-phase="halfyear"] .wow-petal { background-color: #e8c9a8; }
+
+/* --- Задача 2: праздничный режим (всё под body.festive) --- */
+
+/* Бейдж: виден и до 17-го, фиксированная высота — без «прыжка» при смене текста */
+.timer__badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 26px; padding: 0 12px;
+  font-size: .6rem; letter-spacing: .08em; text-transform: none;
+  white-space: nowrap; overflow: hidden;
+  transition: opacity 1s ease, transform .8s ease;
+}
+body.festive .timer__badge { opacity: 1; transform: none; }
+/* Плавная смена текста в полночь: JS снимает/ставит класс */
+.timer__badge.is-fading { opacity: 0 !important; }
+/* Постоянная строка перенесена в бейдж (v2) — дубликат прячем */
+.timer-note { display: none; }
+/* Мягкое золотое мерцание бейджа (только opacity, без box-shadow) */
+body.festive .timer__badge { animation: hyBadgePulse 2.8s ease-in-out infinite; }
+@keyframes hyBadgePulse {
+  0%, 100% { opacity: .86; }
+  50%      { opacity: 1; }
+}
+
+/* Мягкое золотое мерцание заголовка главы (пульс текстового свечения) */
+body.festive .halfyear__title { animation: hyGlowPulse 3.4s ease-in-out infinite; }
+@keyframes hyGlowPulse {
+  0%, 100% { text-shadow: 0 0 22px rgba(212, 169, 78, .30); }
+  50%      { text-shadow: 0 0 26px rgba(212, 169, 78, .75); }
+}
+
+/* Дополнительные искры (9–14): только в праздничном режиме */
+.hy-sparks .pt--spark:nth-child(n+9) { display: none; }
+body.festive .hy-sparks .pt--spark:nth-child(n+9) { display: inline-block; }
+
+/* Ленточка «скоро 💛» в углу секции */
+.hy-soon {
+  display: none;
+  position: absolute; top: 64px; right: 12px; z-index: 4;
+  padding: 5px 12px;
+  border-radius: 4px 14px 14px 14px;
+  font-size: .62rem; letter-spacing: .12em; text-transform: uppercase;
+  color: #6b4a12;
+  background: linear-gradient(120deg, #f6e3b4, var(--gold));
+  transform: rotate(4deg);
+  pointer-events: none;
+}
+body.festive .hy-soon { display: inline-block; }
+
+/* ============================================================
+   === SKY FADE v1 ===
+   Кроссфейд смены фазы неба: слой со старым градиентом поверх
+   нового фона плавно исчезает. z-index 0 + порядок в DOM после
+   #sky — рисуется над небом, но под частицами (1) и главами (2).
+   ============================================================ */
+.sky-fade {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 1.6s ease;
+}
