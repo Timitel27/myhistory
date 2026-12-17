@@ -905,3 +905,115 @@ document.addEventListener('DOMContentLoaded', () => {
     prevBg = nextBg;
   }).observe(skyEl, { attributes: true, attributeFilter: ['data-phase'] });
 });
+
+// === THISDAY v1 ===
+// Блок «В этот день» (постоянный, в потоке страницы) + анимации главы «Парк».
+// Одна проверка даты при загрузке, без setInterval.
+document.addEventListener('DOMContentLoaded', () => {
+  /* 17 июня 2026, 23:44 — месяц 5 = июнь, счёт с нуля! */
+  const STORY_START = new Date(2026, 5, 17, 23, 44);
+
+  const section = document.getElementById('thisday');
+  if (section) {
+    if (Date.now() >= STORY_START.getTime()) {
+      section.classList.add('is-shown'); /* display: flex, но ещё прозрачный */
+      /* Через 1,5 с — плавное появление (fade + подъём, 1 с в CSS) */
+      setTimeout(() => section.classList.add('is-ready'), 1500);
+    }
+    /* Иначе секция так и остаётся display:none из CSS — без «прыжка» вёрстки */
+
+    /* Кнопка «Продолжить в парке →»: скроллит data-goto (существующий код),
+       здесь только мягкая однократная вспышка заголовка главы */
+    const link = section.querySelector('[data-thisday-link]');
+    const parkTitle = document.querySelector('#park .chapter__title');
+    if (link && parkTitle) {
+      link.addEventListener('click', () => {
+        parkTitle.classList.remove('is-thisday-flash');
+        void parkTitle.offsetWidth; /* перезапуск анимации */
+        parkTitle.classList.add('is-thisday-flash');
+        setTimeout(() => parkTitle.classList.remove('is-thisday-flash'), 1500);
+      });
+    }
+  }
+
+  /* --- Глава «Парк» --- */
+  const park = document.getElementById('park');
+  if (!park) return;
+
+  /* Каскад абзацев: задержка по порядку; само появление — существующий data-reveal */
+  park.querySelectorAll('.chapter__text, .chapter__big, .park__day, .chapter__whisper')
+    .forEach((el, i) => { el.style.transitionDelay = (i * 0.15) + 's'; });
+
+  /* 7 лепестков: падают по синусоиде, старт/стоп — через .is-live */
+  const petalsBox = document.createElement('div');
+  petalsBox.className = 'park-petals';
+  petalsBox.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 7; i++) {
+    const p = document.createElement('span');
+    p.className = 'park-petal';
+    p.style.left = (8 + Math.random() * 84) + '%';
+    const dur = 14 + Math.random() * 8;
+    p.style.animationDuration = dur + 's';
+    /* отрицательная задержка — лепестки уже в воздухе при старте */
+    p.style.animationDelay = (-Math.random() * dur) + 's';
+    petalsBox.appendChild(p);
+  }
+  park.appendChild(petalsBox);
+
+  /* Анимации только пока глава в зоне видимости */
+  new IntersectionObserver((entries) => {
+    entries.forEach(en => park.classList.toggle('is-live', en.isIntersecting));
+  }, { threshold: 0.15 }).observe(park);
+
+  /* Салюты: 5 секунд при каждом появлении главы на экране */
+  const fwCanvas = park.querySelector('.park-fireworks');
+  const fwCtx = fwCanvas.getContext('2d');
+  let fwParticles = [], fwTimer = null, fwRaf = null, fwStopTimer = null;
+
+  function fwBurst() {
+    const x = fwCanvas.width * (0.15 + Math.random() * 0.7);
+    const y = fwCanvas.height * (0.15 + Math.random() * 0.4);
+    const hue = Math.floor(Math.random() * 360);
+    for (let i = 0; i < 40; i++) {
+      const a = (Math.PI * 2 * i) / 40;
+      const s = 1.5 + Math.random() * 3;
+      fwParticles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, hue });
+    }
+  }
+
+  function fwFrame() {
+    fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+    fwParticles = fwParticles.filter(p => p.life > 0);
+    fwParticles.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.life -= 0.015;
+      fwCtx.globalAlpha = Math.max(p.life, 0);
+      fwCtx.fillStyle = 'hsl(' + p.hue + ' 100% 65%)';
+      fwCtx.beginPath();
+      fwCtx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+      fwCtx.fill();
+    });
+    fwCtx.globalAlpha = 1;
+    fwRaf = requestAnimationFrame(fwFrame);
+  }
+
+  new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        fwCanvas.width = park.clientWidth;
+        fwCanvas.height = park.clientHeight;
+        park.classList.add('is-fireworks');
+        clearInterval(fwTimer);
+        fwTimer = setInterval(fwBurst, 350);
+        fwBurst();
+        if (!fwRaf) fwRaf = requestAnimationFrame(fwFrame);
+        clearTimeout(fwStopTimer);
+        fwStopTimer = setTimeout(() => {
+          clearInterval(fwTimer);
+          park.classList.remove('is-fireworks');
+          /* дорисовать остывшие искры и остановить цикл */
+          setTimeout(() => { cancelAnimationFrame(fwRaf); fwRaf = null; fwParticles = []; }, 2000);
+        }, 5000);
+      }
+    });
+  }, { threshold: 0.3 }).observe(park);
+});
