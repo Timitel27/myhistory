@@ -1295,3 +1295,86 @@ body { overflow-x: clip; }
   .chapter--final .chapter__inner { padding: 48px 16px; }
   .chapter--final .final__status { padding-left: 18px; padding-right: 18px; }
 }
+
+/* ============================================================
+   === THISDAY v1 ===
+   Блок «В этот день» + лёгкие анимации главы «Парк».
+   Только дополнения; существующие правила не изменены.
+   ============================================================ */
+
+/* Блок скрыт по умолчанию; JS ставит is-shown только если
+   текущее время >= 17.06.2026 23:44 (иначе остаётся display:none). */
+#thisday { display: none; }
+#thisday.is-shown {
+  display: flex;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+#thisday.is-ready { opacity: 1; transform: none; }
+
+.thisday__date {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--wine);
+  margin-bottom: 22px;
+}
+/* Полароид-заглушка: div.photo__img не должен схлопнуться в 0 высоты */
+#thisday div.photo__img { aspect-ratio: 4 / 5; }
+.thisday__link { display: inline-block; text-decoration: none; margin-top: 22px; }
+
+/* Мягкая однократная вспышка заголовка «Парка» (только opacity) */
+#park .chapter__title.is-thisday-flash { animation: thisdayFlash 1.4s ease; }
+@keyframes thisdayFlash {
+  0%, 100% { opacity: 1; }
+  30%      { opacity: .45; }
+}
+
+/* --- Глава «Парк»: декоративные элементы --- */
+/* Крона-тень сверху секции: качается ±1°, только псевдоэлемент */
+#park::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -5%; right: -5%;
+  height: 32vh;
+  pointer-events: none;
+  background: radial-gradient(60% 100% at 50% 0%,
+    rgba(120, 160, 110, .16), rgba(242, 196, 201, .10) 45%, transparent 75%);
+  transform-origin: 50% 0;
+  animation: parkCrownSway 11s ease-in-out infinite;
+  animation-play-state: paused;
+}
+#park.is-live::before { animation-play-state: running; }
+@keyframes parkCrownSway {
+  0%, 100% { transform: rotate(-1deg); }
+  50%      { transform: rotate(1deg); }
+}
+
+/* Лепестки: слой под текстом (.chapter__inner имеет z-index 3) */
+.park-petals {
+  position: absolute; inset: 0; z-index: 1;
+  overflow: hidden; pointer-events: none;
+}
+.park-petal {
+  position: absolute; top: -6%;
+  width: 10px; height: 12px;
+  border-radius: 50% 0 50% 50%;
+  background: rgba(242, 196, 201, .8);
+  animation: parkPetalFall linear infinite;
+  animation-play-state: paused; /* старт/стоп — через IntersectionObserver */
+  will-change: transform;
+}
+.park-petal:nth-child(even) {
+  width: 8px; height: 10px;
+  background: rgba(247, 233, 168, .7);
+}
+#park.is-live .park-petal { animation-play-state: running; }
+@keyframes parkPetalFall {
+  0%   { transform: translate3d(0, -6vh, 0) rotate(0deg);     opacity: 0; }
+  10%  { opacity: .9; }
+  25%  { transform: translate3d(16px, 24vh, 0) rotate(90deg); }
+  50%  { transform: translate3d(-10px, 52vh, 0) rotate(180deg); }
+  75%  { transform: translate3d(14px, 80vh, 0) rotate(270deg); }
+  90%  { opacity: .9; }
+  100% { transform: translate3d(-6px, 108vh, 0) rotate(360deg); opacity: 0; }
+}
