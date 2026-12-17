@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -440,6 +439,37 @@
     </div>
   </section>
 
+
+  <!-- === THISDAY v1: блок «В этот день» в общем потоке страницы === -->
+  <section class="chapter chapter--thisday" id="thisday" aria-labelledby="thisdayTitle">
+    <div class="chapter__inner">
+      <!-- Заголовок по буквам: буквы разбивает существующий WOW-скрипт для .chapter__title -->
+      <h2 class="chapter__title" id="thisdayTitle" data-reveal>В этот день</h2>
+      <p class="thisday__date" data-reveal>17 июня 2026</p>
+
+      <!-- Заглушки рассказа: замени своими строками -->
+      <p class="chapter__text" data-reveal>
+        Тот самый вечер: парк, почти полночь и разговор, который не хотелось заканчивать.
+      </p>
+      <p class="chapter__text" data-reveal>
+        Мы покатались на мотоцикле — ветер, дорога и ты рядом.
+      </p>
+
+      <!-- Одно фото: тап открывает существующий лайтбокс.
+           Появится файл img/thisday-1.jpg — существующий скрипт подставит его сам -->
+      <div class="photo-row photo-row--centered" data-reveal>
+        <figure class="photo photo--centered" data-reveal>
+          <div class="photo__img" data-photo="img/thisday-1.jpg" role="img" aria-label="Кадр с той поездки"></div>
+          <figcaption class="photo__caption">Кадр с той поездки</figcaption>
+        </figure>
+      </div>
+
+      <p class="chapter__text" data-reveal>
+        А потом мы пошли гулять...
+      </p>
+      <a href="#park" class="btn-ghost thisday__link" data-goto data-thisday-link>Продолжить в парке →</a>
+    </div>
+  </section>
 
   <!-- ============ АУДИО И ПЛЕЕР ============ -->
   <!-- Впишите путь к треку в src (папка audio рядом со страницей) -->
